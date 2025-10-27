@@ -1,0 +1,14 @@
+# Core
+python-dotenv
+redis
+aiohttp
+asyncio
+# gRPC (Recommended Optional Tool)
+grpcio
+grpcio-tools
+# Testing
+pytest
+pytest-asyncio
+locust
+# Monitoring (Optional)
+prometheus-client

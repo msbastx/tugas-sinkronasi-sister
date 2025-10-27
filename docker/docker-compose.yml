@@ -1,0 +1,49 @@
+version: '3.8'
+services:
+  redis:
+    image: "redis:alpine"
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+  
+  node1:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.node
+    env_file: .env.node1
+    ports:
+      - "50051:50051"
+    depends_on:
+      - redis
+    volumes:
+      - ../src:/app/src # Mount source code for live reload
+    command: python src/main.py
+  
+  node2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.node
+    env_file: .env.node2
+    ports:
+      - "50052:50051" # Map host 50052 to container 50051
+    depends_on:
+      - redis
+    volumes:
+      - ../src:/app/src
+    command: python src/main.py
+  
+  node3:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.node
+    env_file: .env.node3
+    ports:
+      - "50053:50051" # Map host 50053 to container 50051
+    depends_on:
+      - redis
+    volumes:
+      - ../src:/app/src
+    command: python src/main.py
+volumes:
+  redis_data:
