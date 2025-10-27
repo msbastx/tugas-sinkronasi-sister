@@ -1,0 +1,50 @@
+// src/communication/raft.proto
+syntax = "proto3";
+
+// Ini akan menjadi nama file _pb2.py dan _pb2_grpc.py
+package raft;
+
+// Service utama Raft
+service RaftService {
+  // RPC untuk meminta vote
+  rpc RequestVote (RequestVoteArgs) returns (RequestVoteReply) {}
+  
+  // RPC untuk mengirim heartbeat atau log entry
+  rpc AppendEntries (AppendEntriesArgs) returns (AppendEntriesReply) {}
+}
+
+// Struktur untuk log entry
+message LogEntry {
+  int32 term = 1;
+  string command = 2; // Data/perintah yang akan dieksekusi
+}
+
+// Argumen untuk RequestVote
+message RequestVoteArgs {
+  int32 term = 1;
+  string candidate_id = 2;
+  int32 last_log_index = 3;
+  int32 last_log_term = 4;
+}
+
+// Balasan dari RequestVote
+message RequestVoteReply {
+  int32 term = 1;
+  bool vote_granted = 2;
+}
+
+// Argumen untuk AppendEntries
+message AppendEntriesArgs {
+  int32 term = 1;
+  string leader_id = 2;
+  int32 prev_log_index = 3;
+  int32 prev_log_term = 4;
+  repeated LogEntry entries = 5; // Bisa kosong untuk heartbeat
+  int32 leader_commit = 6;
+}
+
+// Balasan dari AppendEntries
+message AppendEntriesReply {
+  int32 term = 1;
+  bool success = 2;
+}
